@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Statistiques</title>
+</head>
+<body>
+  <h1>Statistiques Redis (DB1)</h1>
+  <p>Utilisateur connecté : <b>{{ username }}</b></p>
+
+  <h2> 10 derniers utilisateurs connectés</h2>
+  <ul>
+    {% for u in last_users %}
+      <li>{{ u }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2> Top 3 utilisateurs les plus connectés</h2>
+  <ul>
+    {% for u, s in top3_logins %}
+      <li>{{ u }} — {{ s|int }} connexions</li>
+    {% endfor %}
+  </ul>
+
+<h2>Nombre total d’utilisations des services</h2>
+
+<ul>
+  {% for service, count in service_usage %}
+    <li>{{ service | capitalize }} : {{ count | int }} appels</li>
+  {% endfor %}
+</ul>
+
+<p><strong>Total global :</strong> {{ total_calls }} appels</p>
+
+  <h2>Service le plus utilisé</h2>
+  {% if top_service and top_service|length > 0 %}
+    <p>{{ top_service[0][0] }} — {{ top_service[0][1]|int }} appels</p>
+  {% else %}
+    <p>Aucune donnée</p>
+  {% endif %}
+
+<a href="{{ url_for('index') }}">← Retour accueil</a>
+</body>
+</html>

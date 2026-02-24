@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Accueil</title>
+</head>
+<body>
+  <h1>Bienvenue {{ username }}</h1>
+
+  {% if error %}
+    <p style="color:red; font-weight:bold;">{{ error }}</p>
+  {% endif %}
+
+  <p>
+    <a href="{{ url_for('achat') }}">Service Achat</a> |
+    <a href="{{ url_for('vente') }}">Service Vente</a>
+    <br>
+    <p><a href="{{ url_for('stats') }}">Voir les statistiques</a></p>
+</p>
+
+  <form method="post" action="{{ url_for('logout') }}">
+    <button type="submit">Déconnexion</button>
+  </form>
+</body>
+</html>

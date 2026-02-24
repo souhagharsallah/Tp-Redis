@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - SQLITE_PATH=/app/app/data/app.db
+      - FLASK_SECRET_KEY=change-me-in-prod
+    volumes:
+      - ./app:/app/app
+      - ./app/data:/app/app/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
